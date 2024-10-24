@@ -3,7 +3,7 @@ BIMserver (> 1.5) needs a working outgoing internet connection for the following
 > Note: If you don't have a working outgoing internet connection, have a look [here](https://github.com/opensourceBIM/BIMserver/wiki/Installing-without-internet-connection)
 
 # Updating/installing plugins
-Address: http://central.maven.org/maven2
+Address: https://repo.maven.apache.org/maven2/
 
 # Sending triggers to other servers (optional)
 It will need HTTP connectivity to the servers you select
