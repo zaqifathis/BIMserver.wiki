@@ -13,11 +13,17 @@ Some characteristics to of this language to keep in mind:
 
 # JSON
 
-All queries must be valid JSON. This means that all keys must be quoted, all strings must be quoted. When sending a query to BIMserver using the [ServiceInterface.download](https://github.com/opensourceBIM/BIMserver/blob/0c7e37092045d08a4ae8ca836026823f02a977b2/PluginBase/src/org/bimserver/shared/interfaces/ServiceInterface.java#L102-L116) method through JSON, ensure that your query is base64 encoded.
+Few notes for the queries:  
+- All queries must be valid JSON. This means that all keys must be quoted, all strings must be quoted. 
+- When sending a query to BIMserver using the [ServiceInterface.download](https://github.com/opensourceBIM/BIMserver/blob/0c7e37092045d08a4ae8ca836026823f02a977b2/PluginBase/src/org/bimserver/shared/interfaces/ServiceInterface.java#L102-L116) method through JSON, ensure that your query is base64 encoded. For further information regarding downloading the data via queries, please check [Downloading models](Downloading-models)
+- field names in JSON queries are different from the field names in the IFC schema. For example, the field `GlobalId` in the IFC schema is called `guid` in the JSON query language.
 
-For further information regarding downloading the data via queries, please check [Downloading models](Downloading-models)
+# Query structure
 
-# Base query
+There are 3 option for the starting query. It could be done by `type`, `guid`, or `oid`.
+The query can be extended with more ``fields`` to filter the results.
+
+## Base query
 
 This query will query all objects.
 
@@ -26,7 +32,7 @@ This query will query all objects.
 }
 ```
 
-# Type query
+## Type query
 
 This query will get all IfcWall objects
 ```json
@@ -51,7 +57,7 @@ You can also query multiple types, the next example would give you all IfcDoor a
 }
 ```
 
-# GUID query
+## GUID query
 
 When you already know the GUID(s) of (an) object(s), you can query those directly:
 ```json
@@ -60,7 +66,7 @@ When you already know the GUID(s) of (an) object(s), you can query those directl
 }
 ```
 
-# OID query
+## OID query
 
 The same as for GUIDs, you can also query by OID (ObjectID)
 ```json
@@ -69,7 +75,7 @@ The same as for GUIDs, you can also query by OID (ObjectID)
 }
 ```
 
-# Properties
+## Properties
 
 Every IFC object has a fixed set of fields. For example the IfcWindow has the fields "OverallWidth" and "OverallHeight" and [many more](https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/link/ifcwindow.htm). To use properties that are not defined in the schema, every object can be extended with more properties by adding them using IfcPropertySet and IfcProperty. For example IfcWall objects that are external can be queried via the property `IsExternal` in property set `Pset_WallCommon`:
 
@@ -98,6 +104,8 @@ Example of the body of an IFC file for the IfcWall query:
 #5= IFCWALLSTANDARDCASE('08u2EMNSnBL8Izk3LNHAwK',$,'SW - 013',$,$,$,$,'08E02396-5DCC-4B54-84-BD-B8355744AE94');
 ```
 
+
+# Predefined includes queries
 The above IFC file is invalid because none of the IfcWallStandardCase entities references an IfcOwnerHistory, also no IfcProject is there. Also note that no geometry is present, so you won't see anything in an IFC viewer.
 
 To make creating valid IFC files with queries easier, a few predefined includes are available for the IFC versions supported in BIMserver.
@@ -115,9 +123,10 @@ To make the IfcWall example work in IFC4, this would be the new query:
     "ifc4-stdlib:ObjectPlacement"
   ]
 }
-```
+```   
 
-Each include has a different function.
+There are multiple [predefined includes](https://github.com/opensourceBIM/BIMserver/tree/master/BimServer/src/org/bimserver/database/queries/json) available that you can check out. 
+Each include has a different function. Some common includes are: ``ifc4-stdlib:ContainedInStructure``, ``ifc4-stdlib:OwnerHistory``, ``ifc4-stdlib:Representation``, ``ifc4-stdlib:ObjectPlacement``, `ifc4-stdlib:AllProperties`, `ifc4-stdlib:ContainsElements`, and more.
 
 ## ifc4-stdlib:ContainedInStructure
 ifc4-stdlib:ContainedInStructure will make sure all the spatial containment references "up" will be followed.
