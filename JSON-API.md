@@ -18,14 +18,14 @@ Have a look at the [JavaScriptApi](http://code.google.com/p/bimserver/wiki/JavaS
 For every call you should send an HTTP POST request to ``http://[address]:[port]/[optional context]/json``. The body of this request should be an UTF-8 encoded JSON message. The structure of this message is the following:
 ```
 {
-  token: "ABCDEF1234567890",
-  request: {
-    interface: "ServiceInterface",
-    method: "getAllProjects",
-    parameters: {
-      onlyTopLevel: true
+    \"token\": \"ABCDEF1234567890\", 
+    \"request\": {
+        \"interface\": \"ServiceInterface\", 
+        \"method\": \"getAllProjects\", 
+        \"parameters\": {
+            \"onlyTopLevel\": true
+        }
     }
-  }
 }
 ```
 
@@ -62,12 +62,12 @@ Sometimes it's useful to call multiple remote methods in one request. For exampl
 
 ```
 {
-  token: "ABCDEF1234567890"
-  requests: [{
-    interface: "ServiceInterface",
-    method: "getAllProjects",
-    parameters: {
-      onlyTopLevel: true
+  \"token\": \"ABCDEF1234567890\"
+  \"requests\": [{
+    \"interface\": \"ServiceInterface\",
+    \"method\": \"getAllProjects\",
+    \"parameters\": {
+      \"onlyTopLevel\": true
     }
   }, {
     ...another call...
